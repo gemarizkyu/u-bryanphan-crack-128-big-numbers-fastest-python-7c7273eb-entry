@@ -166,8 +166,10 @@ def factor(x):
 
 
 def main():
-    name = os.listdir("/input")[0]
-    with open("/input/" + name, "rb") as fh:
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    name = os.listdir(in_dir)[0]
+    with open(os.path.join(in_dir, name), "rb") as fh:
         data = fh.read().split()
     numbers = [int(tok) for tok in data[1:]]
     cache = {}
@@ -179,7 +181,7 @@ def main():
             cache[x] = got
         lines.append(got)
     out_name = name[:-3] + ".out" if name.endswith(".in") else name + ".out"
-    with open("/output/" + out_name, "w") as fh:
+    with open(os.path.join(out_dir, out_name), "w") as fh:
         fh.write("\n".join(lines) + "\n")
 
 
